@@ -46,6 +46,24 @@ genvm-lint check contracts/eval_claim_gate.py
 pytest tests/direct/ -q
 ```
 
+## Live deployment
+
+| Field | Value |
+| --- | --- |
+| Network | GenLayer Studio |
+| Contract | `0x6F720E0DA299b66dDD298A8e3188063A8b78f3Db` |
+| Deploy tx | `0xd25d3e73675af68bd10106cd4b51cbbfe21a9588cf1b756ec1e9d409982f6977` |
+| Register tx | `0xa27a2a43e8503e5d7af7e2fe1d44f79e26f017f4a224f4ca3c3400aad694dbad` |
+| Assessment tx | `0xca4fb5a15cfcf0acc66b3e4720b54204301a9f6e950cc678aef86490d041f4ce` |
+| Live model | `demo-model-v1` |
+| Live result | `VERIFIED`, MMLU `80.00%`, `claim_supported=true`, `evidence_supported=true` |
+
+The deployed contract returns `is_verified("demo-model-v1") == true`.
+
+The repository also contains a second example for `google/gemma-2-9b-it`
+whose assessment returns `REVIEW_REQUIRED`, demonstrating the fail-closed path
+when the benchmark claim is absent from the sources.
+
 ## License
 
 MIT
